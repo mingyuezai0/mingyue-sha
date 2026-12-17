@@ -1,0 +1,834 @@
+:root {
+	--my-ink: #13142b;
+	--my-yellow: #ffdf36;
+	--my-aqua: #42ebdd;
+	--my-pink: #ff5488;
+	--my-paper: #fff9e9;
+}
+body > #splash[data-v-app] {
+	container-type: size;
+	overflow: hidden;
+	white-space: normal;
+	background: var(--my-paper) url(paper.svg) center/100% 100% no-repeat;
+	color: var(--my-ink);
+	text-shadow: none;
+}
+.my-lobby {
+	--line: 0.48vh;
+	--unit: min(1vw, 1.9vh);
+	--shadow: 0.24em 0.29em 0 var(--my-ink);
+	position: relative;
+	width: 100%;
+	height: 100%;
+	font:
+		800 calc(var(--unit) * 1.32)/1.2 "Microsoft YaHei",
+		sans-serif;
+}
+@supports (width: 1cqw) {
+	.my-lobby {
+		--line: max(3px, 0.49cqh);
+		--unit: min(1cqw, 1.9cqh);
+	}
+}
+.my-lobby * {
+	box-sizing: border-box;
+}
+.my-lobby button,
+.my-lobby input,
+.my-lobby select {
+	color: inherit;
+	font: inherit;
+	letter-spacing: normal;
+	outline-offset: 3px;
+}
+.my-lobby button {
+	cursor: pointer;
+	padding: 0;
+	border: 0;
+	background: none;
+	transition:
+		transform 0.16s,
+		filter 0.16s;
+	touch-action: manipulation;
+}
+.my-lobby button:focus-visible {
+	outline: 4px solid #305bff;
+}
+.my-lobby img {
+	pointer-events: none;
+	-webkit-user-drag: none;
+}
+.my-lobby svg {
+	width: 2.4em;
+	height: 2.4em;
+	stroke: var(--my-ink);
+	fill: var(--paint, var(--my-yellow));
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	stroke-width: 3.2;
+}
+.my-lobby .my-symbols {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+.my-lobby b {
+	font-weight: 900;
+}
+.my-top {
+	position: absolute;
+	inset: 0 0 81%;
+}
+.my-logo {
+	position: absolute;
+	inset: 1% 29% 1%;
+	background: url(wordmark.svg) center/contain no-repeat;
+	transform: rotate(-3deg);
+}
+.my-lobby .my-account {
+	position: absolute;
+	top: 21%;
+	left: 4.3%;
+	display: flex;
+	align-items: center;
+	height: 61%;
+	max-width: 29%;
+	background: var(--my-paper);
+	border: var(--line) solid;
+	border-radius: 0.85em;
+	box-shadow: var(--shadow);
+	padding-right: 1.5em;
+	text-align: left;
+	transform: rotate(-2deg);
+}
+.my-account img {
+	height: 132%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	object-position: center 14%;
+	border: var(--line) solid;
+	border-radius: 0.7em;
+	margin: 0 0.85em 0 -0.5em;
+	transform: rotate(-4deg);
+	box-shadow: 0.12em 0.16em var(--my-ink);
+}
+.my-account span {
+	min-width: 0;
+}
+.my-account b {
+	display: block;
+	font-size: 1.18em;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.my-account small {
+	display: inline-block;
+	margin-top: 0.36em;
+	background: var(--my-yellow);
+	font-size: 0.73em;
+	padding: 0.11em 0.6em;
+	border-radius: 0.28em;
+	white-space: nowrap;
+}
+.my-nav {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.65em;
+	z-index: 1;
+}
+.my-nav.tools {
+	right: 3.8%;
+	top: 4%;
+	gap: 1.3em;
+}
+.my-nav.left,
+.my-nav.right {
+	flex-direction: column;
+	top: 21%;
+	bottom: 22%;
+	gap: 2.1em;
+	width: 11.7%;
+}
+.my-nav.left {
+	left: 0;
+}
+.my-nav.right {
+	right: 0;
+}
+.my-nav button {
+	--paint: #fdae42;
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+	font-size: 1.02em;
+	flex-direction: column;
+	position: relative;
+	white-space: nowrap;
+}
+.my-nav [data-item="设置"] {
+	--paint: #a68afa;
+}
+.my-nav [data-item="好友"] {
+	--paint: var(--my-aqua);
+}
+.my-nav [data-item="活动"] {
+	--paint: var(--my-pink);
+}
+.my-nav [data-item="战令"] {
+	--paint: var(--my-yellow);
+}
+.my-nav [data-item="公会"] {
+	--paint: #b490ff;
+}
+.my-nav [data-item="英雄"] {
+	--paint: var(--my-yellow);
+}
+.my-nav [data-item="皮肤"] {
+	--paint: #66e1fa;
+}
+.my-nav [data-item="抽卡"] {
+	--paint: var(--my-pink);
+}
+.my-nav:not(.dock) svg {
+	background: var(--my-paper);
+	border: var(--line) solid var(--my-ink);
+	box-shadow: 0.13em 0.18em var(--my-ink);
+	border-radius: 36%;
+	transform: rotate(-6deg);
+	padding: 0.28em;
+	width: 3.55em;
+	height: 3.55em;
+}
+.my-nav:not(.dock) button:nth-child(2) svg {
+	transform: rotate(6deg);
+}
+.my-nav:not(.dock) b {
+	letter-spacing: 0.1em;
+	background: var(--my-ink);
+	color: white;
+	border-radius: 0.3em;
+	padding: 0.16em 0.55em;
+	position: relative;
+	margin-top: -0.65em;
+	transform: rotate(-3deg);
+}
+.my-nav.tools svg {
+	width: 3.05em;
+	height: 3.05em;
+	padding: 0.16em;
+}
+.my-nav.tools b {
+	font-size: 0.86em;
+}
+.my-nav.dock {
+	height: 11.8%;
+	width: 48%;
+	right: 10%;
+	bottom: 3.7%;
+	background: var(--my-paper);
+	border: var(--line) solid;
+	border-radius: 1.05em;
+	box-shadow: var(--shadow);
+	gap: 0;
+}
+.my-nav.dock button {
+	flex: 1;
+	flex-direction: row;
+	justify-content: center;
+	gap: 0.38em;
+	height: 65%;
+	font-size: 1.17em;
+}
+.my-nav.dock button + button {
+	border-left: 2px dashed #17162d55;
+}
+.my-nav.dock svg {
+	transform: rotate(-8deg);
+	width: 2.25em;
+	height: 2.25em;
+}
+.my-modes {
+	position: absolute;
+	inset: 20% 12% 20%;
+	display: grid;
+	grid-template-columns: 1.04fr 0.93fr 0.64fr 0.64fr;
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	gap: 1.28em;
+	grid-auto-flow: row dense;
+	grid-auto-rows: 45%;
+	isolation: isolate;
+}
+.my-lobby .my-tile,
+.my-lobby .my-draw {
+	--paint: #bc8eff;
+	--flash: #e2c1ff;
+	position: relative;
+	min-width: 0;
+	overflow: hidden;
+	border: var(--line) solid var(--my-ink);
+	border-radius: 1em;
+	box-shadow: var(--shadow);
+	background: var(--paint);
+	isolation: isolate;
+	transform: rotate(var(--tilt, 0deg));
+}
+.my-tile::before,
+.my-draw::before {
+	content: "";
+	position: absolute;
+	inset: -10%;
+	background: repeating-conic-gradient(from 9deg at 46% 48%, var(--flash) 0 9deg, transparent 9deg 22deg);
+	z-index: -2;
+}
+.my-tile::after,
+.my-draw::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: radial-gradient(#15132985 1.55px, transparent 1.9px) center/8px 8px;
+	mask-image: linear-gradient(145deg, black, transparent 34%, transparent 60%, black);
+}
+.my-tile[data-cover="identity"] {
+	--paint: #ffca21;
+	--flash: #ffec6d;
+	--tilt: -1.7deg;
+	grid-row: span 2;
+}
+.my-tile[data-cover="guozhan"] {
+	--paint: #2cddd1;
+	--flash: #80f8da;
+	--tilt: 1deg;
+	grid-row: span 2;
+}
+.my-tile[data-cover="doudizhu"] {
+	--paint: #ff6d4a;
+	--flash: #ffaa46;
+	--tilt: -1deg;
+	grid-column: span 2;
+	grid-row: 1;
+	grid-column-end: -1;
+}
+.my-tile[data-cover="single"] {
+	--paint: #ff588f;
+	--flash: #ff94b3;
+	--tilt: -1.5deg;
+}
+.my-tile[data-cover="versus"] {
+	--tilt: 1deg;
+}
+.my-tile img {
+	position: absolute;
+	width: 100%;
+	height: 91%;
+	object-fit: contain;
+	top: 1%;
+	left: 0;
+	filter: drop-shadow(0 0.15em 0 #fff9ed);
+	transition: transform 0.25s;
+}
+.my-tile span {
+	position: absolute;
+	inset: auto -1% -1% -1%;
+	height: 29%;
+	display: flex;
+	justify-content: center;
+	gap: 0.55em;
+	align-items: center;
+	background: var(--my-ink);
+	color: var(--my-paper);
+	clip-path: polygon(0 11%, 37% 0, 29% 8%, 81% 0, 100% 9%, 100% 100%, 0 100%);
+	padding-top: 0.21em;
+}
+.my-tile b,
+.my-draw b {
+	font:
+		900 1.72em/1 shousha,
+		"Microsoft YaHei",
+		sans-serif;
+	transform: rotate(-4deg) skewX(-6deg);
+	white-space: nowrap;
+}
+.my-tile small,
+.my-draw small {
+	color: var(--paint);
+	font:
+		1000 italic 0.68em/1 "Arial Black",
+		sans-serif;
+	letter-spacing: 0.06em;
+}
+.my-tile i,
+.my-draw i {
+	font: 1000 1.35em/1 Arial;
+	color: var(--my-ink);
+	position: absolute;
+	right: 6%;
+	bottom: 6%;
+	border-radius: 50%;
+	background: var(--paint);
+	width: 1.4em;
+	height: 1.4em;
+	display: grid;
+	place-items: center;
+	transform: rotate(-15deg);
+}
+.my-tile[data-cover="identity"] span,
+.my-tile[data-cover="guozhan"] span {
+	flex-direction: column;
+	align-items: start;
+	padding-left: 10%;
+	height: 25%;
+	gap: 0.26em;
+}
+.my-tile[data-cover="identity"] b,
+.my-tile[data-cover="guozhan"] b {
+	font-size: 2.73em;
+}
+.my-tile[data-cover="identity"] small,
+.my-tile[data-cover="guozhan"] small {
+	font-size: 0.8em;
+	letter-spacing: 0.15em;
+}
+.my-tile[data-cover="identity"] i,
+.my-tile[data-cover="guozhan"] i {
+	font-size: 1.9em;
+}
+.my-tile:is([data-cover="versus"], [data-cover="single"]) small {
+	display: none;
+}
+.my-tile:is([data-cover="versus"], [data-cover="single"]) i {
+	font-size: 1em;
+	bottom: 7%;
+}
+.my-tile:is([data-cover="versus"], [data-cover="single"]) span {
+	padding-right: 1.35em;
+}
+.my-tile[data-cover="doudizhu"] img {
+	width: 95%;
+	height: 105%;
+	left: 9%;
+	top: -2%;
+	object-position: right center;
+}
+.my-tile[data-cover="doudizhu"] span {
+	inset: auto 48% 11% -3%;
+	height: 59%;
+	flex-direction: column;
+	transform: rotate(-6deg);
+	clip-path: polygon(0 5%, 98% 0, 91% 18%, 100% 14%, 87% 65%, 96% 62%, 87% 92%, 0 100%);
+}
+.my-tile[data-cover="doudizhu"] b {
+	font-size: 2.05em;
+}
+.my-tile[data-cover="doudizhu"] i {
+	background: var(--my-ink);
+	color: white;
+}
+.my-lobby .my-draw {
+	--paint: #93ee63;
+	--flash: #cff873;
+	--tilt: -2deg;
+	position: absolute;
+	left: 11%;
+	bottom: 3.4%;
+	height: 12.6%;
+	width: 26%;
+	display: flex;
+	align-items: center;
+	padding-left: 10%;
+	gap: 0.52em;
+}
+.my-draw img {
+	position: absolute;
+	left: 0;
+	width: 40%;
+	height: 120%;
+	object-fit: contain;
+}
+.my-draw small {
+	color: var(--my-ink);
+	font-size: 0.74em;
+}
+.my-draw i {
+	top: 50%;
+	transform: translateY(-50%);
+	background: var(--my-ink);
+	color: white;
+}
+@media (hover: hover) {
+	.my-lobby button:not(.my-tile):hover {
+		transform: translateY(-0.16em) rotate(-1deg);
+	}
+	.my-lobby .my-tile:hover {
+		transform: translateY(-0.32em) scale(1.025);
+		z-index: 1;
+	}
+	.my-tile:hover img {
+		transform: scale(1.06) rotate(-3deg);
+	}
+}
+.my-lobby button:active,
+.my-lobby [data-mode]:active {
+	filter: brightness(0.83);
+}
+.my-panel {
+	width: min(92vw, 31em);
+	max-height: 94vh;
+	background: var(--my-paper);
+	color: var(--my-ink);
+	border: 4px solid;
+	border-radius: 1em;
+	padding: 0;
+	box-shadow: 0.38em 0.46em var(--my-ink);
+	font:
+		800 clamp(15px, 2.3vmin, 24px)/1.3 "Microsoft YaHei",
+		sans-serif;
+	text-align: left;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.my-panel::backdrop {
+	background: #14132db8;
+	backdrop-filter: blur(4px);
+}
+.my-panel article {
+	padding: 1.1em 1.4em 1.35em;
+}
+.my-panel header,
+.my-panel label,
+.my-filter {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+}
+.my-panel header {
+	justify-content: space-between;
+	margin-bottom: 1.1em;
+}
+.my-panel h2,
+.my-panel h3,
+.my-panel h4,
+.my-panel p {
+	margin: 0;
+}
+.my-panel h2 {
+	font-weight: 900;
+	font-size: 1.45em;
+	background: linear-gradient(transparent 54%, var(--my-yellow) 54%);
+	transform: rotate(-3deg);
+}
+.my-panel header button {
+	width: 1.7em;
+	height: 1.7em;
+	background: var(--my-pink);
+	border: 2px solid;
+	border-radius: 50%;
+	font: 900 1.35em/1 Arial;
+	box-shadow: 0.08em 0.1em var(--my-ink);
+}
+.my-panel label {
+	margin-bottom: 1.3em;
+}
+.my-panel label span {
+	flex: 1;
+	min-width: 0;
+}
+.my-panel input,
+.my-panel select {
+	background: white;
+	border: 2px solid;
+	border-radius: 0.5em;
+	padding: 0.5em 0.65em;
+	user-select: text;
+	min-width: 0;
+}
+.my-panel input {
+	display: block;
+	width: 100%;
+	margin-top: 0.38em;
+}
+.my-panel label img,
+.my-avatars img {
+	width: 4.5em;
+	aspect-ratio: 1;
+	object-fit: cover;
+	object-position: center 12%;
+	border-radius: 0.55em;
+	border: 3px solid;
+	display: block;
+}
+.my-avatars {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 0.55em;
+	margin: 0.75em 0 1em;
+}
+.my-avatars img {
+	width: 100%;
+	border-width: 2px;
+}
+.my-panel button[aria-pressed="true"] {
+	outline: 0.22em solid #ff4478;
+	border-radius: 0.55em;
+}
+.my-panel p {
+	font-size: 0.85em;
+	font-weight: 500;
+	line-height: 1.65;
+}
+.my-error {
+	color: #ba1645;
+}
+.my-panel .my-save {
+	width: 100%;
+	padding: 0.62em;
+	background: var(--my-yellow);
+	border: 3px solid;
+	box-shadow: 0.15em 0.18em var(--my-ink);
+	border-radius: 0.6em;
+	margin-top: 0.9em;
+}
+.my-soon {
+	text-align: center;
+}
+.my-soon svg {
+	display: block;
+	width: 5em;
+	height: 5em;
+	margin: 0 auto 0.75em;
+	transform: rotate(-8deg);
+}
+.my-panel.my-gallery {
+	width: min(94vw, 62em);
+	height: min(90vh, 42em);
+}
+.my-gallery article {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.my-filter {
+	margin-bottom: 1em;
+}
+.my-filter input {
+	margin: 0;
+	flex: 1;
+}
+.my-filter select {
+	max-width: 36%;
+}
+.my-filter small {
+	white-space: nowrap;
+}
+.my-collection {
+	display: grid;
+	grid-template-columns: 1.7fr 1fr;
+	min-height: 0;
+	gap: 1.2em;
+	flex: 1;
+}
+.my-heroes,
+.my-collection aside {
+	overflow: auto;
+	overscroll-behavior: contain;
+	touch-action: pan-y;
+	scrollbar-width: thin;
+}
+.my-heroes {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	align-content: start;
+	gap: 0.68em;
+	padding: 0.32em;
+}
+.my-heroes p {
+	grid-column: 1/-1;
+}
+.my-heroes button {
+	border: 2px solid var(--my-ink);
+	background: var(--my-ink);
+	border-radius: 0.55em;
+	color: white;
+	overflow: hidden;
+}
+.my-heroes img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	object-position: center top;
+}
+.my-heroes b {
+	display: block;
+	font-size: 0.82em;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+	padding: 0.3em 0;
+}
+.my-collection aside {
+	background: #1e203e;
+	color: white;
+	border-radius: 0.85em;
+	padding: 1em;
+}
+.my-collection aside img {
+	width: 100%;
+	height: 34%;
+	min-height: 6em;
+	object-fit: cover;
+	object-position: center 17%;
+	border-radius: 0.6em;
+}
+.my-collection h3 {
+	font-size: 1.5em;
+	margin: 0.25em 0;
+	color: var(--my-yellow);
+}
+.my-collection h4 {
+	color: var(--my-aqua);
+	margin: 0.7em 0 0.2em;
+}
+@media (prefers-reduced-motion: reduce) {
+	.my-lobby button,
+	.my-tile img {
+		transition: none;
+	}
+}
+.my-heroes {
+	grid-auto-rows: max-content;
+}
+.my-heroes button {
+	min-height: max-content;
+}
+.my-lobby .my-tile[data-cover="doudizhu"] img {
+	z-index: -1;
+}
+.my-tile[data-cover="doudizhu"] span {
+	right: 56%;
+	height: 53%;
+	bottom: 7%;
+}
+.my-tile[data-cover="doudizhu"] b {
+	font-size: 1.85em;
+}
+.my-tile[data-cover="doudizhu"] img {
+	width: 90%;
+	left: 11%;
+}
+@media (max-height: 500px) {
+	.my-panel article {
+		padding: 0.6em 1em 0.9em;
+	}
+	.my-panel header,
+	.my-panel label {
+		margin-bottom: 0.55em;
+	}
+	.my-avatars {
+		margin: 0.45em 0;
+		gap: 0.42em;
+	}
+	.my-panel .my-save {
+		padding: 0.36em;
+		margin-top: 0.4em;
+	}
+	.my-panel label img {
+		width: 3.6em;
+	}
+	.my-panel:not(.my-gallery) {
+		font-size: clamp(12px, 3.36vh, 15px);
+	}
+}
+/* 扩展模式超出首页容量时，模式区独立滚动。 */
+.my-modes.my-extra-modes {
+	overflow: auto;
+	padding: 0.8em;
+	touch-action: pan-y;
+	scrollbar-width: thin;
+}
+.my-extra-modes .my-tile {
+	min-height: 7em;
+}
+.my-lobby [data-mode] {
+	cursor: pointer;
+	touch-action: manipulation;
+	transition:
+		transform 0.18s,
+		opacity 0.18s;
+}
+.my-lobby [data-mode]:focus-visible {
+	outline: 4px solid #305bff;
+	outline-offset: 3px;
+}
+.my-lobby [data-mode].clicked {
+	opacity: 0;
+	transform: scale(0.93);
+}
+@media (hover: hover) {
+	.my-lobby .my-draw:hover {
+		transform: translateY(-0.16em) rotate(-1deg);
+	}
+}
+.my-nav [data-item="战绩"] {
+	--paint: #ffda35;
+}
+.my-nav.left {
+	gap: 1.55em;
+}
+.my-practice {
+	text-align: center;
+}
+.my-practice h3 {
+	margin: 0.3em auto 1em;
+}
+.my-practice .practice-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1em;
+}
+.my-panel .practice-grid button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45em;
+	background: var(--my-yellow);
+	border: 3px solid;
+	border-radius: 0.65em;
+	padding: 0.6em 0;
+	box-shadow: 3px 4px var(--my-ink);
+	font-size: 1.15em;
+}
+.my-panel .practice-grid button:nth-child(2) {
+	background: var(--my-aqua);
+}
+.my-panel .practice-grid button:nth-child(3) {
+	background: #ffa365;
+}
+.my-panel .practice-grid button:nth-child(4) {
+	background: #b895ff;
+}
+.my-practice img {
+	width: 40%;
+	height: 4em;
+	object-fit: contain;
+	filter: drop-shadow(0 2px white);
+}
+.my-practice .practice-back {
+	display: block;
+	font-size: 0.85em;
+	color: #51478c;
+}
+.my-practice .my-save {
+	font-size: 1.24em;
+	min-height: 3em;
+}
+.my-practice .my-save:disabled {
+	background: #d8d6e0;
+	cursor: default;
+	color: #545365;
+	transform: none !important;
+}

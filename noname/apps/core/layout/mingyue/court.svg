@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 840" preserveAspectRatio="none">
+	<defs>
+		<pattern id="squares" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 40V0H40" stroke="#acb3fa" stroke-width="2" opacity=".1" fill="none"/></pattern>
+		<pattern id="spots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle r="2.3" fill="#10122b" cx="3" cy="3"/></pattern>
+		<g id="star" stroke-width="5" stroke-linejoin="round"><path d="M0 -34L10 -9L38 -7L16 10L20 37L-2 21L-30 33L-20 7L-39 -14L-11 -10Z"/></g>
+		<g id="splatter"><circle r="10"/><circle cx="30" cy="10" r="3"/><circle cx="-18" cy="-16" r="5"/><circle cx="-4" cy="20" r="3"/><circle cx="-20" cy="32" r="2"/></g>
+	</defs>
+	<path fill="url(#squares)" d="M0 0H1440V840H0Z"/>
+	<g opacity=".78">
+		<path fill="#3ce4db" d="M0 57L140 31L40 74L104 64L0 155ZM1440 504L1334 637L1391 600L1335 687H1440Z"/>
+		<path fill="#ff4888" d="M1440 50L1202 26L1372 83L1310 79L1440 155ZM0 487L36 529L13 520L116 641L63 622L173 717H0Z"/>
+		<path fill="#9771f6" d="M0 365L71 449L39 438L143 541L66 496L0 487ZM1440 284L1391 352L1417 341L1303 465L1368 427L1440 404Z"/>
+		<path fill="url(#spots)" d="M0 55H125L0 154ZM1440 42V156L1249 36ZM0 365L118 533L0 454ZM1440 277L1331 445L1440 404ZM1440 568L1305 698H1440ZM0 505L158 690H0Z"/>
+	</g>
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M-24 488Q125 519 104 551T-6 472Q-19 428 47 483T121 508M1453 423Q1302 486 1340 513T1450 423Q1469 371 1411 416T1332 440" stroke="#12122a" stroke-width="10"/>
+		<path stroke="#ffdb49" stroke-width="6" d="M85 99L119 79L120 96L161 68M1306 589L1351 554L1342 583L1392 536"/>
+		<path stroke="#56e5de" stroke-width="5" d="M113 424L135 444M134 421L112 447M1264 91L1291 113M1284 89L1268 116"/>
+		<path stroke="#f9ae56" stroke-width="5" opacity=".75" d="M196 523L157 566L181 561L156 605L214 545L185 552Z"/>
+		<path stroke="#7973be" stroke-width="4" d="M276 296L300 316M299 294L276 320M1201 523L1225 543M1224 522L1202 546"/>
+		<use xlink:href="#star" transform="translate(1288 447) rotate(-17) scale(.8)" stroke="#ff719f"/>
+		<use xlink:href="#star" transform="translate(210 122) rotate(12) scale(.55)" stroke="#a58bfe"/>
+		<use xlink:href="#star" transform="translate(179 360) rotate(-12) scale(.38)" stroke="#7373ad"/>
+	</g>
+	<use xlink:href="#splatter" transform="translate(77 395)" fill="#9377e0"/>
+	<use xlink:href="#splatter" transform="translate(1381 398)" fill="#101226"/>
+	<use xlink:href="#splatter" transform="translate(1310 646) scale(.78)" fill="#3dded2"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 220">
+	<title>明月杀</title>
+	<defs>
+		<path id="ming" fill-rule="evenodd" d="M174 51L225 46L218 143L185 146L184 156L163 158ZM192 69L190 89L202 87L204 68ZM188 106L186 128L198 126L200 105ZM231 41L298 34L285 161L278 173L238 168L232 146L261 149L265 122L241 124Q235 153 212 175L188 164Q223 143 226 91ZM250 61L248 75L270 73L272 58ZM246 92L244 107L267 105L268 90Z"/>
+		<path id="yue" fill-rule="evenodd" d="M327 38L427 29L409 164L396 176L351 167L345 141L383 146L387 119L340 123Q332 153 304 176L279 163Q314 139 320 88ZM351 59L348 74L393 71L396 55ZM346 92L343 106L389 102L391 88Z"/>
+		<path id="sha" d="M449 45L465 26L507 40L544 18L564 34L534 51L567 63L553 87L505 64L444 89L429 72L478 53ZM486 79L513 76L511 91L568 85L564 106L509 111L503 162L492 174L456 168L453 147L478 150L482 113L421 119L425 98L485 93ZM450 119L474 126L431 163L411 149ZM534 113L570 142L550 162L514 127Z"/>
+		<g id="type"><use xlink:href="#ming"/><use xlink:href="#yue"/><use xlink:href="#sha"/></g>
+	</defs>
+	<g stroke-linejoin="round" stroke-linecap="round">
+		<path fill="#ff4184" d="M60 155L117 105L66 82L143 83L106 28L229 79L260 14L287 81L485 42L615 8L567 72L637 67L561 116L617 144L514 143L558 198L446 164L415 208L382 172L153 210L191 158Z"/>
+		<path d="M78 187Q216 143 558 126L597 148L440 162L583 166Q227 186 121 211L156 188Z" fill="#20eddf"/>
+		<g transform="translate(10 3) skewX(-5)" stroke="#111329">
+			<use xlink:href="#type" stroke-width="19" stroke="#fffdf2" transform="translate(3 5)"/>
+			<use xlink:href="#type" stroke-width="13" fill="#111329" transform="translate(4 7)"/>
+			<use xlink:href="#type" stroke-width="10" fill="#111329"/>
+			<use xlink:href="#ming" fill="#fffdf2" stroke="none"/><use xlink:href="#yue" fill="#fffdf2" stroke="none"/><use xlink:href="#sha" fill="#ffdd21" stroke="none"/>
+		</g>
+		<g stroke="#111329" transform="rotate(-13 110 107)">
+			<path d="M136 45C62 77 103 154 162 122C139 190 44 175 43 107C42 58 99 24 136 45Z" stroke-width="16" stroke="#fffdf2"/>
+			<path d="M136 45C62 77 103 154 162 122C139 190 44 175 43 107C42 58 99 24 136 45Z" fill="#ffe135" stroke-width="8"/>
+			<path d="M45 79L130 83L121 102L100 102L92 90L82 103L58 102Z" fill="#111329" stroke-width="6"/>
+			<path d="M62 94L69 85M71 95L78 86M105 95L112 87" stroke="#fff" stroke-width="4"/>
+			<path d="M71 117Q79 141 111 135M66 121L75 113" stroke-width="5" fill="none"/>
+		</g>
+		<path fill="#ffdc26" stroke="#111329" stroke-width="5" d="M588 92L603 87L608 71L615 86L632 90L617 98L615 116L605 102ZM127 21L137 19L141 6L146 17L159 20L148 26L146 38L139 28Z"/>
+		<path stroke="#111329" stroke-width="6" fill="none" d="M29 69L15 51M40 53L37 37M23 87L7 81M579 44L601 27M581 57L619 49M207 197Q281 181 366 184"/>
+	</g>
+</svg>

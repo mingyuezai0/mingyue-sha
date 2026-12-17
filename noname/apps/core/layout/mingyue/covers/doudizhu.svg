@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 220">
+<defs><g id="blank" stroke="#14132b" stroke-width="7" stroke-linejoin="round"><rect x="-51" y="-76" width="102" height="152" rx="10" fill="#fff9e7"/><path d="M-41 -45L-34 -63L-27 -45M-39 -51H-30" fill="none" stroke-width="4"/></g><g id="ace"><use xlink:href="#blank"/><path d="M0 -39Q-70 20 -8 19L-19 37H19L8 19Q70 20 0 -39" fill="#15132d"/></g></defs>
+<g stroke="#171329" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+	<use xlink:href="#ace" transform="translate(230 128) rotate(-35)"/>
+	<use xlink:href="#ace" transform="translate(318 123) rotate(26)"/>
+	<g transform="translate(272 99) rotate(2)"><use xlink:href="#blank"/><path fill="#ff4473" stroke-width="5" d="M0 39L-31 3C-54 -32 -22 -49 0 -24C21 -49 56 -35 32 3Z"/></g>
+	<g transform="rotate(-15 173 118)"><path fill="#ffdc28" d="M99 80L138 107L165 53L183 110L228 82L208 156L111 156Z"/><path d="M113 133H209V158H113Z" fill="#ff9822"/><path d="M148 133L164 117L179 133L164 149Z" fill="#ff416f" stroke-width="5"/><circle fill="#fffadf" cx="99" cy="80" r="7"/><circle fill="#fffadf" cx="165" cy="53" r="7"/><circle fill="#fffadf" cx="228" cy="82" r="7"/></g>
+	<path d="M125 51L115 28M106 60L81 46M366 163L385 176M362 174L369 198"/>
+</g></svg>

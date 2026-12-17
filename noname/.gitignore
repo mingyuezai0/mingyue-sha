@@ -1,0 +1,29 @@
+dist
+output
+node_modules
+package-lock.json
+
+# 运行期生成的数据（武将池跨端口记忆快照等）
+apps/core/userdata/
+userdata/
+
+# IDE
+.idea/
+.vscode/
+
+# Cloudflare CLI 本地缓存
+.wrangler/
+
+# macOS
+._*
+.Spotlight-V100
+.Trashes
+.DS_Store
+.DS_Store?
+
+# Windows
+ehthumbs.db
+Thumbs.db
+
+# Skill for private use
+.agents/skills/*-selfuse

@@ -1,0 +1,83 @@
+:root {
+	--my-ink: #13142b;
+	--my-key: #0c0d23;
+	--my-yellow: #ffdf36;
+	--my-paper: #fff9e9;
+	--my-aqua: #42ebdd;
+	--my-pink: #ff5488;
+	--my-panel: #20233f;
+}
+html:has(.moon-message[open]) {
+	background: var(--my-paper) url(paper.svg) center/cover;
+}
+.moon-message,
+.draft-root {
+	color: var(--my-ink);
+	text-shadow: none;
+	font-family: "Microsoft YaHei", sans-serif;
+}
+.moon-message {
+	padding: 26px 32px;
+	width: min(440px, 75vw);
+	border: 4px solid;
+	border-radius: 20px;
+	background: var(--my-paper);
+	box-shadow: 6px 7px var(--my-key);
+	text-align: center;
+}
+.moon-message::backdrop {
+	background: #14132cbf;
+	backdrop-filter: blur(5px);
+}
+.moon-message h2 {
+	display: inline-block;
+	margin: 0;
+	background: linear-gradient(transparent 58%, var(--my-yellow) 58%);
+	transform: rotate(-3deg);
+	font-size: 26px;
+}
+.moon-message p {
+	font-size: 16px;
+	line-height: 1.6;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+	max-height: 45vh;
+	overflow: auto;
+	margin: 20px auto;
+}
+.moon-message footer,
+.draft-board header,
+.draft-board footer,
+.draft-meta,
+.draft-cta {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	justify-content: space-between;
+}
+.moon-message button,
+.draft-board button,
+.draft-board input {
+	font: inherit;
+	font-weight: 900;
+	color: var(--my-key);
+	background: var(--my-paper);
+	border: 0.17em solid var(--my-key);
+	border-radius: 0.65em;
+	box-shadow: 0.15em 0.2em var(--my-key);
+	cursor: pointer;
+	padding: 0.52em 1.15em;
+	transition: transform 0.16s;
+}
+.moon-message button {
+	flex: 1;
+	font-size: 17px;
+}
+.moon-message button:last-child,
+.draft-board .draft-ok {
+	background: var(--my-yellow);
+}
+.moon-message button:hover,
+.draft-board button:not(:disabled):hover {
+	transform: translateY(-3px);
+}

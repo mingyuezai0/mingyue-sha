@@ -1,0 +1,36 @@
+audio/*.TXT
+image/*.TXT
+
+extension/**
+!extension/cardpile/**
+!extension/coin/**
+
+dist
+dist-types
+output
+node_modules
+package-lock.json
+.turbo
+
+# IDE
+.idea
+.vscode
+
+# macOS
+._*
+.Spotlight-V100
+.Trashes
+.DS_Store
+.DS_Store?
+
+# Windows
+ehthumbs.db
+Thumbs.db
+
+# electron
+app
+app.html
+/main.js
+Home
+noname.ico
+# localStorage.json

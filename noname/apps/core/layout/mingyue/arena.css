@@ -1,0 +1,545 @@
+/* 保留引擎对座次、手牌折叠和出牌动画的定位。底图在用户自选背景下方。 */
+html:root {
+	--my-key: #0c0d23;
+	--my-panel: #20233f;
+	background:
+		url(court.svg) center / 100% 100% no-repeat,
+		radial-gradient(ellipse at 50% 49%, #414775, #282c52 56%, #171a36);
+}
+body > .background:not([style*="background-image"])::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url(moon.svg) center 52% / min(34vw, 45vh) auto no-repeat;
+	opacity: 0.18;
+}
+
+/* 顶部工具栏和桌面标识 */
+#window #system::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 43px;
+	pointer-events: none;
+	background: linear-gradient(175deg, #12132dd9, #191b37b0);
+	box-shadow: 0 2px var(--my-key);
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+	#window #system::before {
+		background:
+			url(wordmark.svg) center / auto 39px no-repeat,
+			linear-gradient(175deg, #12132dd9, #191b37b0);
+	}
+}
+#window #system > div > div,
+#window #control > .control {
+	background: var(--my-paper);
+	color: var(--my-ink);
+	text-shadow: none;
+	font-weight: 800;
+	border-radius: 8px;
+	box-shadow:
+		inset 0 0 0 2px var(--my-key),
+		2px 3px var(--my-key);
+}
+#window #system > div > div {
+	vertical-align: top;
+	line-height: 20px;
+	padding: 5px 10px;
+	margin: 2px 4px;
+}
+#window #system1 > div:first-child,
+#window #control > .control {
+	background: var(--my-yellow);
+}
+#window #system2 > div:last-child,
+#window #control > .control:nth-child(even) {
+	background: var(--my-aqua);
+}
+#window #system > div > div.glow,
+#window #control > .control > div.glow,
+#window #system > div > div:not(.hidden):hover,
+#window #control > .control:not(.disabled) > div:not(.disabled):hover {
+	background: var(--my-pink);
+	color: var(--my-key);
+}
+#window #control > .control > div {
+	padding-inline: 10px;
+}
+#window #control > .control > div + div {
+	box-shadow: inset 2px 0 #11132a55;
+}
+#window #control > .control > div.disabled {
+	color: #474654;
+	background: #cccbd4;
+}
+
+/* 框线置于头像外，身份和手牌数分占右上、右下。 */
+#window #arena > .player:not(.minskin) {
+	--rim: #f5efd9;
+	background: repeating-linear-gradient(-50deg, #20223d, #20223d 8px, #262947 8px, #262947 16px);
+	border-radius: 10px;
+	box-shadow:
+		0 0 0 2px var(--my-key),
+		0 0 0 4px var(--rim),
+		4px 6px 0 2px var(--my-key);
+}
+#window #arena > .player:not(.minskin)[data-position="0"] {
+	--rim: var(--my-aqua);
+}
+#window #arena > .player:not(.minskin).glow_phase {
+	--rim: var(--my-yellow);
+	box-shadow:
+		0 0 0 2px var(--my-key),
+		0 0 0 6px var(--rim),
+		5px 7px 0 3px var(--my-pink),
+		0 0 25px #ffda3188 !important;
+}
+#window #arena > .player:not(.minskin) > .avatar,
+#window #arena > .player:not(.minskin) > .avatar2 {
+	border-radius: 7px;
+}
+#window #arena > .player:not(.minskin) > .identity:not(:empty) {
+	top: 2px;
+	background: var(--my-key);
+	border-radius: 7px;
+	box-shadow:
+		0 0 0 2px var(--badge, #eeeaff),
+		2px 3px 0 2px var(--my-key);
+}
+#arena > .player > .identity[data-color="zhu"]:not(:empty) {
+	--badge: #ff567f;
+}
+#arena > .player > .identity[data-color="zhong"]:not(:empty) {
+	--badge: #ffdb49;
+}
+#arena > .player > .identity[data-color="fan"]:not(:empty) {
+	--badge: #87ed82;
+}
+#arena > .player > .identity[data-color="nei"]:not(:empty) {
+	--badge: #c493ff;
+}
+#window #arena > .player:not(.minskin) > .identity > div {
+	color: var(--badge, inherit);
+	text-shadow: none;
+	font-weight: 900;
+}
+#window #arena > .player:not(.minskin) > .count:not(:empty) {
+	background: var(--my-paper);
+	border-radius: 6px;
+	color: var(--my-key);
+	text-shadow: none;
+	box-shadow:
+		0 0 0 2px var(--my-key),
+		2px 3px var(--my-key);
+	font:
+		900 16px/24px Arial,
+		sans-serif;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	text-align: center;
+}
+#window #arena > .player:not(.minskin) > .name:not(:empty):not(.name_seat) {
+	text-shadow:
+		1px 1px 1px var(--my-key),
+		-1px -1px 1px var(--my-key),
+		0 0 4px #000;
+	font-weight: 700;
+}
+#arena > .player > .hp:not(.text):not(.actcount):not(.treasure) > div:not(.shield) {
+	background: var(--health, #63ed9a);
+	border-radius: 40% 50% 45% 50%;
+	box-shadow:
+		inset 2px 2px #ffffff80,
+		0 0 0 1.6px var(--my-key);
+	transform: scale(1.16);
+}
+#arena > .player > .hp[data-condition="mid"] {
+	--health: var(--my-yellow);
+}
+#arena > .player > .hp[data-condition="low"] {
+	--health: var(--my-pink);
+}
+#arena > .player > .hp:not(.text):not(.actcount):not(.treasure) > div.lost:not(.shield) {
+	background: #282940;
+	box-shadow:
+		inset 0 0 0 1px #bbb9cb,
+		0 0 0 1.5px var(--my-key);
+}
+
+/* 手牌底板只占原有容器，不覆盖上方选择控件。 */
+#window #arena:not(.chess) > #mebg {
+	background: linear-gradient(110deg, #3de5dc44, transparent 26%, transparent 76%, #a180ff44), #111329e8;
+	box-shadow:
+		inset 0 3px var(--my-key),
+		inset 0 6px #9f90ff;
+}
+#window #arena.long:not(.chess):not(.single-handcard):not(.choose-character) > #mebg {
+	visibility: visible;
+	pointer-events: none;
+}
+#window #arena .handcards > .card:not(.selected):not(.glow) {
+	box-shadow:
+		0 0 0 2px var(--my-key),
+		2px 4px 0 1px #06071db3;
+	border-radius: 7px;
+}
+#window #arena .handcards > .card.selectable:not(.selected) {
+	box-shadow:
+		0 0 0 2px var(--my-aqua),
+		2px 5px var(--my-key);
+}
+#window #arena > .player.selectable:not(.selected)::before,
+#window #arena .handcards > .card.glow::before {
+	box-shadow:
+		0 0 0 4px var(--my-aqua),
+		0 0 15px var(--my-aqua);
+}
+#window #arena > .player.selected::after,
+#window #arena #me .card.selected::after,
+#window #arena .dialog .button.selected::after {
+	box-shadow:
+		0 0 0 4px var(--my-pink),
+		0 0 0 6px white,
+		3px 6px 0 4px var(--my-key);
+}
+
+/* 选将、提示、弹出菜单 */
+#window #arena > .dialog:not(.hidden):not(.transparent):not(.nobutton):not(.fullheight),
+#window > .dialog.popped:not(.transparent),
+#window .menu-container > .menu {
+	background: linear-gradient(130deg, #35375b, #1d203cf7 65%);
+	border-radius: 13px;
+	box-shadow:
+		inset 0 0 0 2px #8381b9,
+		0 0 0 3px var(--my-key),
+		4px 6px var(--my-key);
+}
+#window #arena > .dialog .content > .caption:first-child {
+	color: var(--my-yellow);
+	font-weight: 800;
+	text-shadow: 1px 2px var(--my-key);
+}
+#window #arena .dialog .button.character {
+	border-radius: 7px;
+	box-shadow:
+		0 0 0 2px var(--my-key),
+		2px 3px var(--my-key);
+}
+#window #arena .dialog .button.character.selectable:hover {
+	box-shadow: 0 0 0 3px var(--my-aqua);
+}
+#window #arena .dialog .add-setting .button,
+#window #arena .dialog .add-setting > div:not(.button) {
+	border-radius: 7px;
+}
+#window #arena.long:not(.single-handcard) > .player:not(.minskin) > .count:not(:empty) {
+	left: auto;
+	right: -6px;
+	top: auto;
+	bottom: -2px;
+}
+#window #arena.long:not(.single-handcard) > .player:not(.minskin) > .hp:not(.actcount):not(.text) {
+	bottom: 27px;
+}
+#window #arena.long:not(.single-handcard):not(.top) {
+	top: max(52px, calc(5% + 10px));
+	height: min(calc(100% - 22px), calc(95% + 20px));
+}
+#window #arena.long:not(.single-handcard):not(.choose-character):not(.choose-to-move):not(.discard-player-card):not(.gain-player-card):not(.choose-player-card) > #control {
+	bottom: 193px;
+}
+#window #arena .dialog .add-setting .tdnode.bluebg {
+	background: var(--my-aqua) !important;
+	color: var(--my-key) !important;
+	font-weight: 800;
+	text-shadow: none;
+}
+#window #arena > .dialog.nobutton .content > .caption:first-child {
+	background: var(--my-panel);
+	border-radius: 8px;
+	box-shadow: 0 2px var(--my-key);
+	padding: 5px 12px;
+	width: fit-content;
+	margin: 14px auto 6px;
+	max-width: calc(100% - 32px);
+}
+
+/* 模式配置页将启动按钮放在独立底栏，右侧的开关仍能完整滚动。 */
+#window .menu.main .menu-tab > .active {
+	color: var(--my-yellow);
+	font-weight: 900;
+}
+#window .menu.main > .menu-tab-bar {
+	height: 3px;
+	background: var(--my-pink);
+	transform: rotate(-2deg);
+}
+#window .menu.main .left.pane > .menubutton.active {
+	background: var(--my-yellow);
+	color: var(--my-ink);
+	text-shadow: none;
+	box-shadow: 2px 3px var(--my-key);
+}
+#window .menu.main .config.toggle > div {
+	background: #555877;
+	box-shadow: 0 0 0 2px var(--my-key);
+}
+#window .menu.main .config.toggle.on > div {
+	background: var(--my-aqua);
+}
+#window .menu.main .config.toggle > div > div {
+	background: var(--my-paper);
+	box-shadow: 0 0 0 2px var(--my-key);
+}
+#window .menu.main .menu-content > div:has(> .menubutton.round.highlight:nth-child(3):last-child) > .right.pane {
+	height: calc(100% - 54px);
+}
+#window .menu.main .menu-content > div > .menubutton.round.highlight:nth-child(3):last-child {
+	inset: auto 16px 10px auto;
+	box-sizing: border-box;
+	padding: 0;
+	width: calc(66% - 25px);
+	height: 33px;
+	background: var(--my-pink);
+	border-radius: 8px;
+	font:
+		900 21px/33px "Microsoft YaHei",
+		sans-serif;
+	color: var(--my-ink);
+	text-shadow: none;
+	box-shadow:
+		0 0 0 2px var(--my-key),
+		2px 4px var(--my-key);
+}
+#window .menu.main .menu-content > div > .menubutton.round.highlight:nth-child(3):last-child:hover {
+	background: var(--my-yellow);
+}
+/* 对局工具栏与右下手牌操作区 */
+#window #system.match-tools::before {
+	background:
+		url(wordmark.svg) 12px center/auto 41px no-repeat,
+		linear-gradient(175deg, #12132dd9, #191b37b0);
+}
+#window #system.match-tools {
+	inset: 0;
+	height: 100%;
+	width: 100%;
+	box-sizing: border-box;
+	pointer-events: none;
+}
+#window #system.match-tools #system2,
+#window #system.match-tools #system1 {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	opacity: 1;
+	transform: none;
+	left: auto;
+	right: 9px;
+	min-width: 0;
+	width: auto;
+	height: auto;
+	pointer-events: none;
+}
+#window #system.match-tools #system2 {
+	top: 5px;
+}
+#window #system.match-tools #system1 {
+	top: auto;
+	bottom: 18px;
+	flex-direction: column;
+	gap: 7px;
+}
+#window #system.match-tools #system1 > div {
+	width: 86px;
+	padding: 8px 4px;
+	box-sizing: border-box;
+	pointer-events: auto;
+}
+#window #system.match-tools #system2 > div {
+	pointer-events: auto;
+}
+#window #system.match-tools #autobutton {
+	background: var(--my-yellow);
+}
+#window #system.match-tools #autobutton.glow {
+	background: var(--my-pink);
+}
+#window #system.match-tools #training-control {
+	background: var(--my-yellow);
+}
+#window #system.match-tools #match-toggle {
+	font: 900 23px/20px Arial;
+	cursor: pointer;
+	min-width: 24px;
+}
+#window #match-actions {
+	position: absolute;
+	z-index: 7;
+	right: 12px;
+	top: 48px;
+	display: grid;
+	gap: 8px;
+	padding: 10px;
+	background: #282947;
+	box-shadow:
+		0 0 0 3px var(--my-key),
+		4px 5px var(--my-key);
+	border-radius: 12px;
+}
+#window #match-actions[hidden] {
+	display: none;
+}
+#window #match-actions > div {
+	position: relative;
+	background: var(--my-paper);
+	padding: 10px 24px;
+	color: var(--my-key);
+	font-weight: 900;
+	text-shadow: none;
+	text-align: center;
+	border-radius: 7px;
+	cursor: pointer;
+	box-shadow: 2px 3px var(--my-key);
+}
+#window #match-actions > .match-exit {
+	background: var(--my-pink);
+}
+#window #match-actions > div:hover {
+	background: var(--my-aqua);
+}
+#window #system.match-tools ~ #arena.long:not(.single-handcard):not(.chess) #me #handcards1 {
+	width: calc(100% - 230px) !important;
+}
+#window #system.match-tools ~ #arena.mobile #me #handcards1 {
+	max-width: calc(100% - 230px);
+}
+#window #system.match-tools ~ #arena #roundmenu {
+	display: none !important;
+}
+/* 大厅独立的设置和战绩页，不显示牌桌。 */
+#window.lobby-page {
+	background: var(--my-paper) url(paper.svg) center/100% 100% no-repeat;
+}
+#window.lobby-page > #arena,
+#window.lobby-page > #system,
+#window.lobby-page > #historybar {
+	display: none !important;
+}
+#window.lobby-page .lobby-panel {
+	background: url(wordmark.svg) center 3% / auto min(15%, 124px) no-repeat;
+}
+#window .lobby-panel .lobby-back {
+	position: absolute;
+	left: 4%;
+	top: 5%;
+	padding: 10px 19px;
+	border: 3px solid;
+	box-shadow: 3px 4px var(--my-key);
+	color: var(--my-key);
+	background: var(--my-yellow);
+	border-radius: 12px;
+	cursor: pointer;
+	font-weight: 900;
+	text-shadow: none;
+	transform: rotate(-3deg);
+}
+#window .lobby-panel > .main.menu {
+	left: 50%;
+	top: 55%;
+	transform: translate(-50%, -50%);
+	width: 400px;
+	height: clamp(280px, 58vh, 490px);
+	border-radius: 14px;
+	box-shadow:
+		0 0 0 4px var(--my-key),
+		7px 9px var(--my-key);
+	background: linear-gradient(125deg, #393963, #1d1e39);
+}
+#window .lobby-panel .menu-content > div > .menubutton.round:not(.highlight:nth-child(3):last-child) {
+	top: auto;
+	bottom: 12px;
+}
+#window .lobby-panel .menu-content > div > .left.pane {
+	background: #12132b44;
+}
+#window .training-panel > .menu.main {
+	top: 55px;
+	right: 16px;
+	left: auto;
+	height: min(400px, 74vh);
+}
+#window .training-panel .menubutton.round.highlight {
+	top: auto;
+	bottom: 10px;
+	left: 16px;
+	width: 96px;
+	font-size: 20px;
+	line-height: 32px;
+	height: 32px;
+	border-radius: 9px;
+	color: var(--my-ink);
+	text-shadow: none;
+	background: var(--my-pink);
+	font-weight: 800;
+}
+#window .training-panel .menubutton.round.highlight.glowing {
+	background: var(--my-yellow);
+}
+#window .training-panel .menu-cheat .menubutton.selectedx {
+	background: var(--my-aqua);
+	color: var(--my-key);
+	text-shadow: none;
+}
+#window .training-panel .training-close {
+	position: absolute;
+	top: 3px;
+	right: 9px;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 2px solid var(--my-key);
+	border-radius: 50%;
+	background: var(--my-pink);
+	font: 900 24px/1 Arial;
+	color: var(--my-ink);
+	text-shadow: none;
+	cursor: pointer;
+}
+#window .training-panel .menu-cheat .menubutton {
+	cursor: pointer;
+}
+#window .training-panel .right.pane {
+	scrollbar-width: thin;
+}
+#window.match-window #system.match-tools #system2 {
+	flex-wrap: nowrap;
+}
+#window.match-window #system.match-tools #system2 > div {
+	white-space: nowrap;
+}
+#window .lobby-panel > .main.menu {
+	transition: opacity 0.15s;
+}
+#window .lobby-panel .menu-content > div > .right.pane:has(.videonode) {
+	height: calc(100% - 72px);
+}
+@media (max-height: 540px) {
+	#window .lobby-panel > .main.menu {
+		top: 56%;
+		height: 68%;
+	}
+	#window .lobby-panel .lobby-back {
+		padding: 8px 14px;
+	}
+	#window .training-panel > .menu.main {
+		height: calc(100% - 90px);
+	}
+	#window #system.match-tools #system2 > div {
+		padding-inline: 8px;
+		margin-inline: 3px;
+	}
+}
